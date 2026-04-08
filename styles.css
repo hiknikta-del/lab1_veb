@@ -129,3 +129,54 @@ footer ul {
 footer ul li {
     margin-bottom: 5px;
 }
+@media (max-width: 768px) {
+    header {
+        /* Шапка стає колонкою, елементи по центру */
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav ul {
+        /* Меню стає вертикальним (Вимога пункту 2) */
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    nav a {
+        display: block; /* Щоб кнопка меню займала всю ширину */
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Зменшуємо загальні відступи для економії місця на екрані */
+    main {
+        padding: 0 10px;
+        margin: 15px auto;
+    }
+
+    section {
+        padding: 15px;
+    }
+}
+
+/* Другий медіа-запит: Для мобільних телефонів (менше 640px) 
+   (Спеціально під вимогу звіту про скріншот 640*480) */
+@media (max-width: 640px) {
+    h1 {
+        font-size: 1.5rem; /* Зменшуємо головний заголовок */
+    }
+
+    h2 {
+        font-size: 1.2rem; /* Зменшуємо підзаголовки */
+    }
+
+    body {
+        font-size: 14px; /* Зменшуємо базовий текст для читабельності */
+    }
+
+    #my-recipes {
+        /* На мобільних картки рецептів стають строго в один ряд */
+        grid-template-columns: 1fr;
+    }
+}
