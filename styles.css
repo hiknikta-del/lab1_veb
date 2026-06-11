@@ -5,44 +5,37 @@
 }
 
 body {
-    /* Налаштовуємо приємний шрифт та колір фону сторінки */
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f7f6; /* Світло-сірий фон для контрасту з білими блоками */
+    background-color: #f4f7f6;
     color: #333;
     line-height: 1.6;
 }
 
 main {
-    /* Центруємо основний контент і задаємо йому максимальну ширину */
     max-width: 1000px;
     margin: 30px auto;
     padding: 0 20px;
 }
 
 section {
-    background-color: #ffffff; /* Білий фон для кожного розділу */
+    background-color: #ffffff;
     padding: 25px;
     margin-bottom: 30px;
-    border-radius: 8px; /* Заокруглені кути */
-    box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Легка тінь для об'єму */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
 h2 {
-    color: #e17055; /* Теплий оранжево-червоний колір для теми їжі */
+    color: #e17055;
     margin-bottom: 15px;
     border-bottom: 2px solid #ffeaa7;
     padding-bottom: 5px;
 }
 
-/* =========================================================
-   КРОК 3: Стилізація панелі навігації (і шапки)
-   КРОК 2: Використання Flexbox для шапки
-   ========================================================= */
 header {
     background-color: #e17055;
     color: white;
     padding: 20px 40px;
-    /* Використовуємо Flexbox для розміщення логотипу зліва, а меню справа */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -50,8 +43,8 @@ header {
 
 nav ul {
     list-style: none;
-    display: flex; /* Горизонтальне розташування пунктів меню (Flexbox) */
-    gap: 25px;     /* Відступи між посиланнями */
+    display: flex;
+    gap: 25px;
 }
 
 nav a {
@@ -60,28 +53,20 @@ nav a {
     font-weight: 600;
     padding: 8px 12px;
     border-radius: 4px;
-    transition: background-color 0.3s ease; /* Плавний перехід для ефекту наведення */
+    transition: background-color 0.3s ease;
 }
 
-/* Ефект при наведенні миші (hover) на посилання */
 nav a:hover {
     background-color: #d63031;
 }
 
-/* =========================================================
-   КРОК 2 (Варіант 25): Використання CSS Grid для рецептів
-   ========================================================= */
-
 #my-recipes {
-    /* Застосовуємо Grid до розділу з рецептами */
     display: grid;
-    /* Автоматично створюємо колонки. Мінімальна ширина картки - 300px */
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 25px; /* Відстань між картками */
+    gap: 25px;
 }
 
-/* Змушуємо заголовок та вступний текст займати всю ширину рядка над картками */
-#my-recipes h2, 
+#my-recipes h2,
 #my-recipes > p {
     grid-column: 1 / -1;
 }
@@ -93,7 +78,6 @@ article {
     background-color: #fafbfc;
 }
 
-/* Стилізація картинки, щоб вона не вилазила за межі картки */
 article img {
     max-width: 100%;
     height: auto;
@@ -106,13 +90,10 @@ ul {
     margin-bottom: 15px;
 }
 
-/* =========================================================
-   КРОК 4: Стилізація нижнього колонтитула (Футер)
-   ========================================================= */
 footer {
-    background-color: #2d3436; /* Темний колір фону */
-    color: #b2bec3;           /* Світло-сірий текст */
-    text-align: center;       /* Вирівнювання тексту по центру */
+    background-color: #2d3436;
+    color: #b2bec3;
+    text-align: center;
     padding: 30px 20px;
     margin-top: 40px;
 }
@@ -129,9 +110,10 @@ footer ul {
 footer ul li {
     margin-bottom: 5px;
 }
+
+/* --- АДАПТИВНІСТЬ --- */
 @media (max-width: 768px) {
     header {
-        /* Шапка стає колонкою, елементи по центру */
         flex-direction: column;
         text-align: center;
         gap: 15px;
@@ -139,17 +121,15 @@ footer ul li {
     }
 
     nav ul {
-        /* Меню стає вертикальним (Вимога пункту 2) */
         flex-direction: column;
         gap: 10px;
     }
 
     nav a {
-        display: block; /* Щоб кнопка меню займала всю ширину */
+        display: block;
         background-color: rgba(255, 255, 255, 0.1);
     }
 
-    /* Зменшуємо загальні відступи для економії місця на екрані */
     main {
         padding: 0 10px;
         margin: 15px auto;
@@ -160,23 +140,20 @@ footer ul li {
     }
 }
 
-/* Другий медіа-запит: Для мобільних телефонів (менше 640px) 
-   (Спеціально під вимогу звіту про скріншот 640*480) */
 @media (max-width: 640px) {
     h1 {
-        font-size: 1.5rem; /* Зменшуємо головний заголовок */
+        font-size: 1.5rem;
     }
 
     h2 {
-        font-size: 1.2rem; /* Зменшуємо підзаголовки */
+        font-size: 1.2rem;
     }
 
     body {
-        font-size: 14px; /* Зменшуємо базовий текст для читабельності */
+        font-size: 14px;
     }
 
     #my-recipes {
-        /* На мобільних картки рецептів стають строго в один ряд */
         grid-template-columns: 1fr;
     }
 }

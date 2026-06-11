@@ -8,54 +8,75 @@
 </head>
 <body>
 
-    <header>
-        <h1>Студентська Кухонна Платформа</h1>
-        <nav>
+<header>
+    <h1>Студентська Кухонна Платформа</h1>
+    <nav>
+        <ul>
+            <li><a href="#categories">Категорії</a></li>
+            <li><a href="#my-recipes">Мої рецепти</a></li>
+            <li><a href="#comments">Коментарі</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section id="categories">
+        <h2>Категорії страв</h2>
+        <ul>
+            <li>Швидкі сніданки</li>
+            <li>Обіди в мультиварці</li>
+            <li>Традиційні напої</li>
+            <li>Десерти без випічки</li>
+        </ul>
+    </section>
+
+    <section id="my-recipes">
+        <h2>Мої рецепти</h2>
+
+        <p>Тут зібрані найкращі перевірені рецепти. Швидко, ситно і дуже смачно.</p>
+        <p>Спробуйте приготувати ці страви, і ви точно не залишитесь голодними, навіть якщо часу обмаль!</p>
+
+        <article>
+            <h3>Ситний булгур з м'ясом у мультиварці</h3>
+
+            <img src="photos/bulgur-meat.jpg" alt="Булгур з м'ясом" width="400" />
+
+            <p><strong>Час приготування:</strong> 45 хв</p>
+            <p>Ідеальний рецепт. Закинув усі інгредієнти — і можна займатися своїми справами, поки воно готується.</p>
+
+            <h4>Інгредієнти:</h4>
             <ul>
-                <li><a href="#categories">Категорії</a></li>
-                <li><a href="#my-recipes">Мої рецепти</a></li>
+                <li>М'ясо — 300 г</li>
+                <li>Булгур — 1 склянка</li>
+                <li>Вода — 2 склянки</li>
+                <li>Твердий сир — 50 г (для подачі)</li>
             </ul>
-        </nav>
-    </header>
 
-    <main>
-        <section id="categories">
-            <h2>Категорії страв</h2>
-            <ul>
-                <li>Швидкі сніданки</li>
-                <li>Обіди в мультиварці</li>
-                <li>Традиційні напої</li>
-                <li>Десерти без випічки</li>
-            </ul>
-        </section>
+            <h4>Інструкція:</h4>
+            <p>1. Наріжте м'ясо та злегка обсмажте.</p>
+            <p>2. Додайте промитий булгур, залийте водою, посоліть.</p>
+            <p>3. Увімкніть режим каші. При подачі посипте тертим сиром.</p>
+        </article>
+    </section>
 
-        <section id="my-recipes">
-            <h2>Мої рецепти та Відгуки</h2>
-            
-            <button id="toggle-recipe-form-btn" style="margin-bottom: 20px; padding: 10px 20px; background-color: #0984e3; color: white; border: none; border-radius: 5px; cursor: pointer;">
-                + Додати новий рецепт
-            </button>
+    <section id="comments">
+        <h2>Коментарі</h2>
+        <article>
+            <p><strong>Остап:</strong> Рецепт топ! А ще до цього булгуру ідеально пасує справжня карпатська гуслинка, дуже рекомендую спробувати таке поєднання.</p>
+        </article>
+    </section>
 
-            <form id="recipe-form" style="display: none; background: #fdf2e9; padding: 20px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e17055;">
-                <h3>Заповніть дані рецепту:</h3>
-                <input type="hidden" id="edit-recipe-id">
-                
-                <input type="text" id="recipe-title" placeholder="Назва страви" required style="display:block; width:100%; margin-bottom:10px; padding:8px;">
-                <input type="text" id="recipe-time" placeholder="Час приготування (напр. 45 хв)" required style="display:block; width:100%; margin-bottom:10px; padding:8px;">
-                <textarea id="recipe-ingredients" placeholder="Інгредієнти (через кому)" required style="display:block; width:100%; margin-bottom:10px; padding:8px; height: 60px;"></textarea>
-                <textarea id="recipe-instructions" placeholder="Інструкція з приготування" required style="display:block; width:100%; margin-bottom:10px; padding:8px; height: 80px;"></textarea>
-                
-                <button type="submit" id="save-recipe-btn" style="padding: 10px 20px; background-color: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer;">Зберегти рецепт</button>
-            </form>
+</main>
 
-            <div id="recipes-container" class="recipes-grid"></div>
-        </section>
-    </main>
+<footer>
+    <p>© 2026 Платформа рецептів. Варіант 25.</p>
+    <p>Контактна інформація:</p>
+    <ul>
+        <li>Email: dev-student@university.edu.ua</li>
+        <li>Телефон: +380 99 123 45 67</li>
+    </ul>
+</footer>
 
-    <footer>
-        <p>© 2026 Платформа рецептів. Варіант 25.</p>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
