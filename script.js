@@ -150,19 +150,30 @@ toggleFormBtn.addEventListener('click', function() {
 });
 
 recipeForm.addEventListener('submit', function(e) {
-    e.preventDefault(); 
+    e.preventDefault();
+
+    // ВАЛІДАЦІЯ
+    let title = document.getElementById('recipe-title').value.trim();
+    let time = document.getElementById('recipe-time').value.trim();
+    let ingredients = document.getElementById('recipe-ingredients').value.trim();
+
+    if (title === '' || time === '' || ingredients === '') {
+        alert('Помилка: Усі основні поля (назва, час, інгредієнти) повинні бути заповнені!');
+        return; // Зупиняємо виконання функції
+    }
+
+    // СТВОРЕННЯ/ОНОВЛЕННЯ РЕЦЕПТУ
     let editId = document.getElementById('edit-recipe-id').value;
-    
     let newRecipe = {
-        title: document.getElementById('recipe-title').value,
-        time: document.getElementById('recipe-time').value,
-        ingredients: document.getElementById('recipe-ingredients').value,
+        title: title,
+        time: time,
+        ingredients: ingredients,
         instructions: document.getElementById('recipe-instructions').value
     };
 
     if (editId === '') {
-        newRecipe.id = Date.now(); 
-        recipesData.push(newRecipe); 
+        newRecipe.id = Date.now();
+        recipesData.push(newRecipe);
     } else {
         newRecipe.id = parseInt(editId);
         for (let i = 0; i < recipesData.length; i++) {
@@ -172,6 +183,7 @@ recipeForm.addEventListener('submit', function(e) {
         }
     }
 
+    // ОНОВЛЕННЯ ІНТЕРФЕЙСУ
     recipeForm.style.display = 'none';
     toggleFormBtn.textContent = '+ Додати новий рецепт';
     toggleFormBtn.style.backgroundColor = '#0984e3';
@@ -201,6 +213,25 @@ function startEditing(id) {
         toggleFormBtn.style.backgroundColor = '#d63031';
         recipeForm.scrollIntoView({ behavior: 'smooth' });
     }
+}
+// =========================================================================
+// ЕФЕКТ НАВЕДЕННЯ ЧЕРЕЗ JS (Завдання 2, пункт 4)
+// =========================================================================
+
+const navLinks = document.querySelectorAll('nav a');
+
+for (let i = 0; i < navLinks.length; i++) {
+    // Коли миша наводиться на елемент
+    navLinks[i].addEventListener('mouseover', function() {
+        this.style.transform = 'scale(1.1)';
+        this.style.display = 'inline-block'; // Щоб scale працював коректно
+        this.style.transition = 'transform 0.2s';
+    });
+
+    // Коли миша забирається з елемента
+    navLinks[i].addEventListener('mouseout', function() {
+        this.style.transform = 'scale(1)';
+    });
 }
 
 // Запуск при завантаженні
